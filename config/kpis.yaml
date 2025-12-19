@@ -1,0 +1,53 @@
+# KPI Definitions for Week-1
+# Basic metrics to track brand mentions and source distribution
+
+kpis:
+  
+  # Volume Metrics
+  - name: "total_mentions"
+    description: "Total number of brand mentions across all sources"
+    calculation: "COUNT(*)"
+    dimensions:
+      - "time_period"
+      - "source_type"
+  
+  - name: "mentions_by_source"
+    description: "Distribution of mentions across data sources"
+    calculation: "COUNT(*) GROUP BY source_type"
+    dimensions:
+      - "source_type"
+  
+  - name: "daily_mention_count"
+    description: "Daily trend of brand mentions"
+    calculation: "COUNT(*) GROUP BY DATE(scraped_at)"
+    dimensions:
+      - "date"
+      - "brand_name"
+  
+  # Comparative Metrics
+  - name: "brand_vs_competitor"
+    description: "Mention volume: primary brand vs competitors"
+    calculation: "COUNT(*) GROUP BY brand_type"
+    dimensions:
+      - "brand_type"  # primary, competitor
+      - "brand_name"
+  
+  # Source Health Metrics
+  - name: "scraper_success_rate"
+    description: "Percentage of successful scraping runs per source"
+    calculation: "SUM(success) / COUNT(*) * 100"
+    dimensions:
+      - "source_type"
+      - "source_name"
+  
+  - name: "data_freshness"
+    description: "Time lag between content publication and ingestion"
+    calculation: "AVG(scraped_at - published_at)"
+    dimensions:
+      - "source_type"
+
+# Reporting schedule
+reporting:
+  frequency: "daily"
+  output_format: "json"
+  storage_path: "data/kpi_reports/"

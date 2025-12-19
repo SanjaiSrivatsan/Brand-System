@@ -1,0 +1,35 @@
+# Brand Intelligence System - Week-1 Dependencies
+# Python 3.8+
+
+# Core dependencies
+pyyaml>=6.0
+requests>=2.28.0
+python-dotenv>=0.19.0
+
+# Scheduling
+apscheduler>=3.10.0
+
+# Database
+psycopg2-binary>=2.9.5
+
+# RSS Scraping
+feedparser>=6.0.10
+
+# Reddit API (optional - requires API credentials)
+praw>=7.7.0
+
+# Web Scraping
+scrapy>=2.11.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Utilities
+python-dateutil>=2.8.2
+
+# Development/Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# NOTE: snscrape is NOT included due to instability
+# If you must use it, install at your own risk:
+# pip install git+https://github.com/JustAnotherArchivist/snscrape.git

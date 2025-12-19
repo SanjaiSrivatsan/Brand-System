@@ -1,0 +1,40 @@
+{
+  "source": "rss",
+  "brand": "TechCorp",
+  "count": 2,
+  "scraped_at": "2025-12-19T13:23:43.755853",
+  "mentions": [
+    {
+      "title": "Instacart to pay $60M to settle FTC claims it deceived consumers",
+      "content": "The federal agency alleged Instacart misled consumers with unlawful tactics, causing them to pay higher fees while also denying refunds.",
+      "url": "https://techcrunch.com/2025/12/18/instacart-to-pay-60m-to-settle-ftc-claims-it-deceived-consumers/",
+      "author": "Aisha Malik",
+      "published_at": "2025-12-18T21:07:25",
+      "scraped_at": "2025-12-19T13:23:42.491090",
+      "source_metadata": {
+        "feed_name": "TechCrunch",
+        "feed_url": "https://techcrunch.com/feed/",
+        "category": "tech_news"
+      },
+      "matched_keywords": [
+        "TC"
+      ]
+    },
+    {
+      "title": "Show HN: I open-sourced my Go and Next B2B SaaS Starter (deploy anywhere, MIT)",
+      "content": "<p>Hi HN, I'm Mohammed, a technical founder who loves shipping and giving back to the community. I'm open-sourcing the full-stack engine that powers my B2B product, apflow.co.<p>What it is: A production B2B starter with a Go backend and Next.js frontend. Both are fully Dockerized with separate containers. No Vercel. No Supabase. Deploy the whole thing on a $6 VPS, or split frontend and backend across different providers. You own the infrastructure.<p>The problem I was solving:<p>Every SaaS starter I evaluated had the same issue: they locked me into someone else's platform. Vercel for hosting. PlanetScale for the database. Serverless functions billing per invocation. Fine for prototypes, but costs become unpredictable at scale and migrating away is painful.<p>I wanted something I could deploy on any Linux box with docker-compose up. Something where I could host the frontend on Cloudflare Pages and the backend on a Hetzner VPS if I wanted. No vendor-specific APIs buried in my code.<p>Why Go for the backend:<p>Go gives me exactly what I need for a SaaS backend:<p>Tiny footprint. The backend idles at ~50MB RAM. On a cheap VPS, that headroom lets me run more services without upgrading.\nConcurrency without complexity. Billing webhooks, file uploads, and AI calls run concurrently without callback hell.\nCompile-time type safety. Using SQLC, my SQL compiles to type-safe Go. If the query is wrong, it fails at build time, not in production.\nPredictable performance. No garbage collection pauses that surprise you under load.\nThe architecture (Modular Monolith):<p>I didn't want microservices complexity for a small team, but I needed clean separation. I built a Modular Monolith: features like Auth, Billing, and AI are isolated Go modules with explicit interfaces, but they deploy as a single binary.<p>This structure also made AI coding tools (Cursor, Claude Code) dramatically more effective. Because every module has strict boundaries, the AI knows exactly where new code belongs and doesn't break other modules.<p>Full-stack, not just backend:<p>Backend: Go 1.25 + Gin + SQLC (type-safe SQL, no ORM) + PostgreSQL with pgvector\nFrontend: Next.js 16 + React 19 + Tailwind + shadcn/ui\nCommunication: The frontend consumes a clean REST API. You can swap Next.js for any framework that speaks HTTP.\nInfrastructure: Separate Dockerfiles for frontend and backend. Deploy together or apart.\nWhat's pre-built:<p>The boring infrastructure is solved so you can focus on your actual product:<p>Auth + RBAC: Stytch B2B integration with Organizations, Teams, and Roles. Multi-tenant data isolation enforced at the query level.\nBilling: Polar.sh as Merchant of Record. Handles subscriptions, invoices, and global tax/VAT. No Stripe webhook edge cases.\nAI Pipeline: OpenAI RAG using pgvector. The retrieval service enforces strict context boundaries to minimize hallucinations.\nOCR: Mistral integration for document extraction.\nFile Storage: Cloudflare R2 integration.\nEach feature is a separate module. Don't need OCR? Remove it. Want Stripe instead of Polar? The billing interface is abstracted.<p>Real-world proof:<p>This isn't a template I made for GitHub stars. It's the exact code running apflow.co in production. When I added document OCR, I built it as a new module without touching Auth or Billing. The architecture held.<p>How to try it:<p>Clone the repo, read setup.md to check the prerequisite, run ./setup.sh, and you have a working B2B environment locally in minutes.<p>Feedback I want:<p>I'd appreciate feedback from Go developers on the module boundaries and cross-module interfaces. Also curious if anyone has suggestions for the Docker setup in production deployments.<p>GitHub: <a href=\"https://github.com/moasq/production-saas-starter\" rel=\"nofollow\">https://github.com/moasq/production-saas-starter</a><p>Live: <a href=\"https://apflow.co\" rel=\"nofollow\">https://apflow.co</a></p>\n<hr />\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=46324665\">https://news.ycombinator.com/item?id=46324665</a></p>\n<p>Points: 39</p>\n<p># Comments: 20</p>",
+      "url": "https://github.com/moasq/production-saas-starter",
+      "author": "moh_quz",
+      "published_at": "2025-12-19T11:34:11",
+      "scraped_at": "2025-12-19T13:23:43.754747",
+      "source_metadata": {
+        "feed_name": "Hacker News RSS",
+        "feed_url": "https://hnrss.org/frontpage",
+        "category": "tech_news"
+      },
+      "matched_keywords": [
+        "TC"
+      ]
+    }
+  ]
+}

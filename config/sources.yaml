@@ -1,0 +1,73 @@
+# Data Source Configuration
+# Defines all data sources with enabled/disabled status
+
+data_sources:
+  
+  # RSS News Feeds
+  rss:
+    enabled: true
+    schedule: "0 */6 * * *"  # Every 6 hours
+    feeds:
+      - url: "https://techcrunch.com/feed/"
+        name: "TechCrunch"
+        category: "tech_news"
+      - url: "https://www.theverge.com/rss/index.xml"
+        name: "The Verge"
+        category: "tech_news"
+      - url: "https://hnrss.org/frontpage"
+        name: "Hacker News RSS"
+        category: "tech_news"
+  
+  # Reddit (PRAW - requires free API credentials)
+  reddit:
+    enabled: true
+    schedule: "0 */4 * * *"  # Every 4 hours
+    subreddits:
+      - "technology"
+      - "programming"
+      - "SaaS"
+    limit: 100  # Posts per subreddit per run
+    credentials:
+      client_id: "${REDDIT_CLIENT_ID}"
+      client_secret: "${REDDIT_CLIENT_SECRET}"
+      user_agent: "brand_intelligence_bot/1.0"
+  
+  # Hacker News (Algolia API - no auth required)
+  hackernews:
+    enabled: true
+    schedule: "0 */3 * * *"  # Every 3 hours
+    search_type: "story"  # story, comment
+    hits_per_page: 100
+  
+  # Scrapy-based Web Scraping
+  scrapy:
+    enabled: true
+    schedule: "0 0 */2 * *"  # Every 2 days (polite crawling)
+    targets:
+      - name: "TechBlogs"
+        urls:
+          - "https://martinfowler.com/"
+          - "https://blog.cloudflare.com/"
+        spider: "blog_spider"
+      - name: "NewsAggregators"
+        urls:
+          - "https://news.ycombinator.com/"
+        spider: "news_spider"
+    
+  # DEPRECATED: Twitter/X via snscrape
+  twitter_snscrape:
+    enabled: false
+    deprecated: true
+    reason: "snscrape is unstable and frequently blocked by Twitter/X API changes"
+    alternatives:
+      - "Use Twitter official API (requires paid access)"
+      - "Monitor Twitter via RSS bridges (nitter instances)"
+      - "Scrape public profiles via Scrapy (rate-limited)"
+  
+  # DEPRECATED: Reddit via snscrape
+  reddit_snscrape:
+    enabled: false
+    deprecated: true
+    reason: "snscrape Reddit support is unreliable"
+    alternatives:
+      - "Use PRAW (Python Reddit API Wrapper) - enabled above"
