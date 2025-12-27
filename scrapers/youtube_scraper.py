@@ -106,7 +106,9 @@ class YouTubeScraper(BaseScraper):
                     
                     normalized = self.normalize_item(result)
                     items.append(normalized)
-                    logger.info(f"Found video: {title[:50]}...")
+                    # Safe logging - encode to ASCII to avoid Windows console errors
+                    safe_title = title[:50].encode('ascii', 'replace').decode('ascii')
+                    logger.info(f"Found video: {safe_title}...")
             
             return items
             
