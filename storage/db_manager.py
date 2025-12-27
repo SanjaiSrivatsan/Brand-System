@@ -100,22 +100,28 @@ class DatabaseManager:
         finally:
             self.pool.putconn(conn)
     
-    def insert_brand(self, name: str, brand_type: str, 
+    def insert_brand(self, name: str, brand_type: str = 'monitored',
                      aliases: List[str] = None, keywords: List[str] = None) -> int:
-        """Insert or update a brand."""
+        """
+        Insert or update a brand.
+        For single-brand system, brand_type is always 'monitored'.
+        """
         conn = self.pool.getconn()
         try:
             with conn.cursor() as cur:
                 cur.execute("""
-                    INSERT INTO brands (name, brand_type, aliases, keywords)
+                    INSERT INTO brand (name, brand_type, aliases, keywords)
                     VALUES (%s, %s, %s, %s)
                     ON CONFLICT (name) DO UPDATE 
-                    SET aliases = EXCLUDED.aliases, keywords = EXCLUDED.keywords
+                    SET aliases = EXCLUDED.aliases, 
+                        keywords = EXCLUDED.keywords,
+                        updated_at = CURRENT_TIMESTAMP
                     RETURNING id
                 """, (name, brand_type, Json(aliases or []), Json(keywords or [])))
                 
                 brand_id = cur.fetchone()[0]
             conn.commit()
+            logger.info(f"Inserted/updated brand: {name} (ID: {brand_id})")
             return brand_id
         except Exception as e:
             self._reset_connection(conn)
@@ -177,8 +183,11 @@ class DatabaseManager:
             self.pool.putconn(conn)
     
     def insert_mentions(self, mentions: List[Dict[str, Any]], 
-                        brand_id: int, source_id: int) -> int:
-        """Bulk insert raw mentions."""
+                        source_id: int, brand_id: int = None) -> int:
+        """
+        Bulk insert mentions.
+        For single-brand system, brand_id is optional (not used in new schema).
+        """
         if not mentions:
             return 0
         
@@ -189,19 +198,30 @@ class DatabaseManager:
             with conn.cursor() as cur:
                 for mention in mentions:
                     try:
+                        # Extract sentiment if present
+                        sentiment_score = mention.get('sentiment_score')
+                        sentiment_category = mention.get('sentiment_category')
+                        rating = mention.get('rating')
+                        original_language = mention.get('original_language', 'en')
+                        translated_content = mention.get('translated_content')
+                        
                         cur.execute("""
-                            INSERT INTO raw_mentions 
-                            (brand_id, source_id, title, content, url, author, 
-                             published_at, scraped_at, source_metadata, matched_keywords)
-                            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                            INSERT INTO mentions 
+                            (source_id, title, content, url, author, 
+                             published_at, scraped_at, source_metadata, matched_keywords,
+                             sentiment_score, sentiment_category, rating,
+                             original_language, translated_content)
+                            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                             ON CONFLICT (url, source_id) DO NOTHING
                         """, (
-                            brand_id, source_id,
+                            source_id,
                             mention['title'], mention['content'],
                             mention['url'], mention['author'],
                             mention['published_at'], mention['scraped_at'],
                             Json(mention['source_metadata']),
-                            Json(mention['matched_keywords'])
+                            Json(mention['matched_keywords']),
+                            sentiment_score, sentiment_category, rating,
+                            original_language, translated_content
                         ))
                         if cur.rowcount > 0:
                             inserted += 1

@@ -1,6 +1,7 @@
 """
 Orchestrator for scheduling and coordinating scraping jobs.
 Uses APScheduler for cron-based job scheduling.
+Adapted for single-brand Indian retail monitoring.
 """
 
 from apscheduler.schedulers.blocking import BlockingScheduler
@@ -9,9 +10,46 @@ from typing import Dict, Any, List
 import logging
 from datetime import datetime
 
+# Import available scrapers
 from scrapers.rss_scraper import RSSFeedScraper
-from scrapers.reddit_scraper import RedditScraper
-from scrapers.hackernews_scraper import HackerNewsScraper
+
+# NEW: Indian data source scrapers
+try:
+    from scrapers.zomato_scraper import ZomatoScraper
+except ImportError:
+    ZomatoScraper = None
+    logging.getLogger(__name__).warning("ZomatoScraper not available")
+
+try:
+    from scrapers.google_maps_scraper import GoogleMapsScraper
+except ImportError:
+    GoogleMapsScraper = None
+    logging.getLogger(__name__).warning("GoogleMapsScraper not available")
+
+try:
+    from scrapers.justdial_scraper import JustDialScraper
+except ImportError:
+    JustDialScraper = None
+    logging.getLogger(__name__).warning("JustDialScraper not available")
+
+try:
+    from scrapers.google_search_scraper import GoogleSearchScraper
+except ImportError:
+    GoogleSearchScraper = None
+    logging.getLogger(__name__).warning("GoogleSearchScraper not available")
+
+try:
+    from scrapers.newsapi_scraper import NewsAPIScraper
+except ImportError:
+    NewsAPIScraper = None
+    logging.getLogger(__name__).warning("NewsAPIScraper not available")
+
+try:
+    from scrapers.youtube_scraper import YouTubeScraper
+except ImportError:
+    YouTubeScraper = None
+    logging.getLogger(__name__).warning("YouTubeScraper not available")
+
 from storage.db_manager import DatabaseManager
 from storage.json_backup import JSONBackupStorage
 
@@ -22,9 +60,19 @@ class ScraperOrchestrator:
     """Orchestrates scraping jobs with scheduling and error handling."""
     
     SCRAPER_CLASSES = {
+        # RSS scrapers
         'rss': RSSFeedScraper,
-        'reddit': RedditScraper,
-        'hackernews': HackerNewsScraper
+        'food_blogs_rss': RSSFeedScraper,
+        'local_news_rss': RSSFeedScraper,
+        'restaurant_reviews_rss': RSSFeedScraper,
+        
+        # Indian retail scrapers
+        'zomato_reviews': ZomatoScraper,
+        'google_maps_reviews': GoogleMapsScraper,
+        'justdial_reviews': JustDialScraper,
+        'google_search': GoogleSearchScraper,
+        'news_api': NewsAPIScraper,
+        'youtube_mentions': YouTubeScraper,
     }
     
     def __init__(self, config: Dict[str, Any]):
@@ -60,22 +108,14 @@ class ScraperOrchestrator:
             self._init_sources()
     
     def _init_brands(self):
-        """Initialize brands in database."""
-        primary = self.brands_config['primary_brand']
+        """Initialize single monitored brand in database (no competitors)."""
+        brand = self.brands_config['monitored_brand']
         self.db.insert_brand(
-            name=primary['name'],
-            brand_type='primary',
-            aliases=primary.get('aliases', []),
-            keywords=primary.get('keywords', [])
+            name=brand['name'],
+            brand_type='monitored',  # Single brand type
+            aliases=brand.get('aliases', []),
+            keywords=brand.get('keywords', [])
         )
-        
-        for competitor in self.brands_config.get('competitors', []):
-            self.db.insert_brand(
-                name=competitor['name'],
-                brand_type='competitor',
-                aliases=competitor.get('aliases', []),
-                keywords=competitor.get('keywords', [])
-            )
     
     def _init_sources(self):
         """Initialize data sources in database."""
@@ -176,8 +216,8 @@ class ScraperOrchestrator:
             logger.info("No items to store")
             return
         
-        # Get brand name (simplified - assumes primary brand)
-        brand_name = self.brands_config['primary_brand']['name']
+        # Get brand name (single monitored brand)
+        brand_name = self.brands_config['monitored_brand']['name']
         
         if self.use_db:
             # Store in PostgreSQL

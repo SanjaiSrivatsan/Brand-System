@@ -1,5 +1,6 @@
-# Brand Intelligence System - Week-1 Dependencies
+# Brand Intelligence System - Single-Brand Edition (Indian Retail)
 # Python 3.8+
+# FREE/OPEN-SOURCE PACKAGES ONLY
 
 # Core dependencies
 pyyaml>=6.0
@@ -9,19 +10,41 @@ python-dotenv>=0.19.0
 # Scheduling
 apscheduler>=3.10.0
 
-# Database
+# Database (PostgreSQL)
 psycopg2-binary>=2.9.5
 
 # RSS Scraping
 feedparser>=6.0.10
 
-# Reddit API (optional - requires API credentials)
-praw>=7.7.0
-
-# Web Scraping
-scrapy>=2.11.0
+# Web Scraping (for Zomato, JustDial, etc.)
 beautifulsoup4>=4.12.0
 lxml>=4.9.0
+scrapy>=2.11.0
+
+# Selenium (for dynamic content - Zomato, Google Maps)
+selenium>=4.15.0
+webdriver-manager>=4.0.0  # Auto-manages chromedriver
+
+# Reddit API (FREE - requires registration at reddit.com/prefs/apps)
+praw>=7.7.0
+
+# Text Extraction from URLs
+newspaper3k>=0.2.8  # Extract clean text from web pages
+readability-lxml>=0.8.1  # Mozilla's Readability algorithm
+
+# Additional free data sources
+google-api-python-client>=2.100.0  # Google Custom Search API + YouTube Data API (100 queries/day free)
+newsapi-python>=0.2.7  # NewsAPI client (100 requests/day free)
+
+# Multilingual Support (FREE)
+langdetect>=1.0.9
+googletrans==4.0.0rc1  # Free Google Translate API wrapper
+# Alternative: deep-translator>=1.11.4  # More stable than googletrans
+
+# Sentiment Analysis (FREE)
+vaderSentiment>=3.3.2  # Optimized for social media/reviews
+textblob>=0.17.1
+# After install, run: python -m textblob.download_corpora
 
 # Utilities
 python-dateutil>=2.8.2
@@ -30,6 +53,16 @@ python-dateutil>=2.8.2
 pytest>=7.4.0
 pytest-cov>=4.1.0
 
-# NOTE: snscrape is NOT included due to instability
-# If you must use it, install at your own risk:
-# pip install git+https://github.com/JustAnotherArchivist/snscrape.git
+# Optional: Instagram scraping (FREE)
+# instaloader>=4.10  # For Instagram hashtag monitoring
+
+# REMOVED: Paid/unstable packages
+# - snscrape (unstable, frequently breaks)
+# - tweepy (Twitter API now requires paid tier)
+# - Official Zomato/Google Places API clients (paid after free tier)
+
+# INSTALLATION NOTES:
+# 1. Basic install: pip install -r requirements.txt
+# 2. After install, download NLTK corpora: python -m textblob.download_corpora
+# 3. For Google Maps scraping, uncomment selenium packages above
+# 4. For Instagram, uncomment instaloader above

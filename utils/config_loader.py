@@ -109,11 +109,17 @@ class ConfigLoader:
         
         # Validate brands config
         brands = config['brands']
-        if 'primary_brand' not in brands:
-            raise ValueError("brands.yaml must define 'primary_brand'")
         
-        if 'name' not in brands['primary_brand']:
-            raise ValueError("primary_brand must have 'name' field")
+        # Support both single-brand (monitored_brand) and legacy (primary_brand)
+        if 'monitored_brand' in brands:
+            brand_key = 'monitored_brand'
+        elif 'primary_brand' in brands:
+            brand_key = 'primary_brand'
+        else:
+            raise ValueError("brands.yaml must define 'monitored_brand' (or 'primary_brand' for legacy)")
+        
+        if 'name' not in brands[brand_key]:
+            raise ValueError(f"{brand_key} must have 'name' field")
         
         # Validate sources config
         sources = config['sources']

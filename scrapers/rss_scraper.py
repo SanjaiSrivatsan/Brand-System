@@ -33,7 +33,13 @@ class RSSFeedScraper(BaseScraper):
                 feed = feedparser.parse(feed_url)
                 
                 if feed.bozo:
-                    logger.warning(f"RSS feed {feed_name} has parsing issues")
+                    logger.warning(f"RSS feed {feed_name} has parsing issues: {feed.bozo_exception}")
+                
+                if not feed.entries:
+                    logger.warning(f"RSS feed {feed_name} returned 0 entries. Feed status: {feed.get('status', 'unknown')}")
+                    if hasattr(feed, 'headers'):
+                        logger.debug(f"Feed headers: {feed.headers}")
+                    continue
                 
                 for entry in feed.entries:
                     # Build searchable text

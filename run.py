@@ -13,6 +13,10 @@ import argparse
 import logging
 import sys
 from pathlib import Path
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -69,6 +73,16 @@ def main():
         help='Check system health and exit'
     )
     parser.add_argument(
+        '--init-db',
+        action='store_true',
+        help='Initialize database schema and exit'
+    )
+    parser.add_argument(
+        '--force-init-db',
+        action='store_true',
+        help='Drop existing tables and reinitialize database schema'
+    )
+    parser.add_argument(
         '--debug',
         action='store_true',
         help='Enable debug logging'
@@ -114,10 +128,56 @@ def main():
                 reason = config['sources']['data_sources'][source].get('reason', 'No reason provided')
                 logger.warning(f"  - {source}: {reason}")
         
-        # Initialize orchestrator
+        # Execute based on mode - Check for database init FIRST before creating orchestrator
+        if args.force_init_db or args.init_db:
+            logger.info("Initializing database schema...")
+            from storage.db_manager import DatabaseManager
+            try:
+                db = DatabaseManager()
+                
+                # Force drop old tables if --force-init-db
+                if args.force_init_db:
+                    logger.warning("⚠️  Dropping existing tables (--force-init-db)...")
+                    conn = db.pool.getconn()
+                    try:
+                        with conn.cursor() as cur:
+                            # Drop old tables (both old and new names)
+                            cur.execute("""
+                                DROP TABLE IF EXISTS scraping_logs CASCADE;
+                                DROP TABLE IF EXISTS mentions CASCADE;
+                                DROP TABLE IF EXISTS raw_mentions CASCADE;
+                                DROP TABLE IF EXISTS brand CASCADE;
+                                DROP TABLE IF EXISTS brands CASCADE;
+                                DROP TABLE IF EXISTS data_sources CASCADE;
+                                DROP TABLE IF EXISTS kpi_snapshots CASCADE;
+                                DROP VIEW IF EXISTS mention_stats CASCADE;
+                                DROP VIEW IF EXISTS scraper_health CASCADE;
+                                DROP VIEW IF EXISTS daily_mention_summary CASCADE;
+                                DROP VIEW IF EXISTS source_summary CASCADE;
+                                DROP VIEW IF EXISTS negative_reviews_pending_response CASCADE;
+                            """)
+                        conn.commit()
+                        logger.info("✅ Old tables dropped")
+                    finally:
+                        db.pool.putconn(conn)
+                
+                db.init_schema()
+                logger.info("✅ Database schema initialized successfully!")
+                logger.info(f"Database: {db.config['dbname']} on {db.config['host']}")
+                print("\n✅ Database initialized successfully!")
+                print("Next step: python run.py (to test scrapers)")
+                return  # Exit after init
+            except Exception as e:
+                logger.error(f"❌ Database initialization failed: {str(e)}")
+                logger.info("💡 TIP: System will fall back to JSON file storage if database unavailable")
+                print(f"\n❌ Database initialization failed: {str(e)}")
+                print("System will use JSON file storage as fallback.")
+                sys.exit(1)
+        
+        # Initialize orchestrator (only if not doing db init)
         orchestrator = ScraperOrchestrator(config)
         
-        # Execute based on mode
+        # Execute other modes
         if args.health:
             logger.info("Checking system health...")
             health = orchestrator.get_health_status()
