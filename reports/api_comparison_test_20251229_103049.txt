@@ -1,0 +1,118 @@
+================================================================================
+API COMPARISON REPORT
+Test Run ID: test_20251229_103049
+Brand: Geetham Veg Restaurant
+Date: 2025-12-29 10:33:53
+================================================================================
+
+SUMMARY BY API
+--------------------------------------------------------------------------------
+API Name                  Mentions   Unique URLs  Avg Sentiment  
+--------------------------------------------------------------------------------
+Google Custom Search      23         23                     0.00
+SearchAPI                 39         39                     0.00
+Serper API                44         44                     0.00
+
+UNIQUE MENTIONS (found by only one API)
+--------------------------------------------------------------------------------
+  Google Custom Search: 12 unique mentions
+  SearchAPI: 4 unique mentions
+  Serper API: 11 unique mentions
+
+URL OVERLAP (URLs found by multiple APIs)
+--------------------------------------------------------------------------------
+  Total URLs found by 2+ APIs: 35
+
+  Top 10 overlapping URLs:
+    1. Found in 3 APIs (Google, SearchAPI, Serper)
+       https://crispyfriedopinions.com/2022/06/12/geetham-veg-resta...
+    2. Found in 3 APIs (Google, SearchAPI, Serper)
+       https://www.facebook.com/tambrahmcooking/posts/geetham-veg-r...
+    3. Found in 3 APIs (Google, SearchAPI, Serper)
+       https://www.geethamveg.com/...
+    4. Found in 3 APIs (Google, SearchAPI, Serper)
+       https://www.instagram.com/geethamvegrestaurant/?hl=en...
+    5. Found in 3 APIs (Google, SearchAPI, Serper)
+       https://www.instagram.com/p/DOZyB8wEubi/?hl=en...
+    6. Found in 3 APIs (Google, SearchAPI, Serper)
+       https://www.swiggy.com/city/chennai/geetham-veg-restaurant...
+    7. Found in 3 APIs (Google, SearchAPI, Serper)
+       https://www.zomato.com/chennai/geetham-veg-restaurant-medava...
+    8. Found in 3 APIs (Google, SearchAPI, Serper)
+       https://www.zomato.com/chennai/geetham-veg-restaurant-t-naga...
+    9. Found in 3 APIs (Google, SearchAPI, Serper)
+       https://www.zomato.com/chennai/geetham-veg-restaurant-t-naga...
+    10. Found in 2 APIs (SearchAPI, Serper)
+       ...
+
+================================================================================
+API COMPARISON ANALYSIS
+================================================================================
+
+1. GOOGLE CUSTOM SEARCH API
+   Advantages:
+   + Official Google product (most reliable)
+   + Good documentation and support
+   + Stable API with long-term support
+   + Can customize search engine settings
+
+   Disadvantages:
+   - Most restrictive free tier (100 queries/day)
+   - Requires Custom Search Engine setup
+   - Higher cost for paid plans ($5/1000 queries)
+   - Limited features compared to alternatives
+
+2. SERPER.DEV API
+   Advantages:
+   + BEST free tier (2,500 queries/month = 25x Google)
+   + Fast response times
+   + Real-time Google results (no cache)
+   + Includes Knowledge Graph and People Also Ask
+   + Simple setup (just API key)
+   + Lower cost for paid plans ($2/1000 queries)
+   + Good for production use
+
+   Disadvantages:
+   - Paid plans required for high volume
+   - Rate limiting on free tier
+   - Requires API key management
+
+3. SEARCHAPI.IO
+   Advantages:
+   + Very detailed response structure
+   + Good local results support
+   + Comprehensive metadata
+   + Supports multiple search engines
+   + Good for detailed analysis
+
+   Disadvantages:
+   - Smallest free tier (100 queries/month)
+   - Slower response times
+   - More complex response structure
+   - Medium cost ($3/1000 queries)
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+For Geetham Veg Restaurant brand monitoring:
+
+BEST CHOICE: SERPER.DEV API
+
+Reasons:
+1. Generous free tier (2,500/month) suitable for daily monitoring
+2. Fast and reliable for real-time brand mentions
+3. Includes rich features (Knowledge Graph, PAA) for better insights
+4. Cost-effective for scaling ($2/1000 vs $5/1000 for Google)
+5. Simple integration with minimal setup
+
+Use case fit:
+- Daily monitoring: ~5-10 queries/day = 150-300/month (well within free tier)
+- Can track mentions across multiple keywords and locations
+- Fast enough for near real-time alerts
+- Good balance of features and cost
+
+Alternative: Google Custom Search API if you prefer official Google product
+Alternative: SearchAPI if you need very detailed local business data
+
+================================================================================

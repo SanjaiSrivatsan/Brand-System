@@ -35,6 +35,7 @@ readability-lxml>=0.8.1  # Mozilla's Readability algorithm
 # Additional free data sources
 google-api-python-client>=2.100.0  # Google Custom Search API + YouTube Data API (100 queries/day free)
 newsapi-python>=0.2.7  # NewsAPI client (100 requests/day free)
+google-search-results>=2.4.2  # SerpApi official Python client
 
 # Multilingual Support (FREE)
 langdetect>=1.0.9

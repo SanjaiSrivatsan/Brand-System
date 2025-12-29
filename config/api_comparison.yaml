@@ -1,0 +1,77 @@
+# API Comparison Configuration
+# This file is used for testing different Google Search APIs
+
+# API Keys (add to your .env file)
+# GOOGLE_API_KEY=your_google_custom_search_key
+# GOOGLE_CSE_ID=your_custom_search_engine_id
+# SERPER_API_KEY=0ef49ffb96b3d1ccfad490c0a805056bb5e29014
+# SEARCHAPI_API_KEY=qp8Z5AftqsZopptXwYLHLK8W
+
+# PostgreSQL Database Configuration
+# Each API will write to a separate table in the same database
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_DB=brand_intelligence_comparison
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=sanjai14
+
+# API Configuration
+
+apis:
+  # Google Custom Search API (Baseline)
+  - name: "Google Custom Search"
+    enabled: true
+    scraper_class: "google_search_scraper.GoogleSearchScraper"
+    table_name: "mentions_google_search"
+    api_key_env: "GOOGLE_API_KEY"
+    additional_env:
+      - "GOOGLE_CSE_ID"
+    free_tier:
+      queries_per_day: 100
+      cost_per_1000: 5.00  # USD
+    notes: |
+      Official Google API
+      Most restrictive free tier
+      Requires Custom Search Engine setup
+      Good baseline for comparison
+  
+  # Serper.dev API
+  - name: "Serper API"
+    enabled: true
+    scraper_class: "serper_api_scraper.SerperAPIScraper"
+    table_name: "mentions_serper_api"
+    api_key_env: "SERPER_API_KEY"
+    free_tier:
+      queries_per_month: 2500
+      cost_per_1000: 2.00  # USD
+    notes: |
+      Professional Google Search API
+      Best free tier (2500/month vs 100/day)
+      Fast response time
+      Includes knowledge graph, PAA
+      Good for production use
+  
+  # SearchAPI.io
+  - name: "SearchAPI"
+    enabled: true
+    scraper_class: "searchapi_scraper.SearchAPIScraper"
+    table_name: "mentions_searchapi"
+    api_key_env: "SEARCHAPI_API_KEY"
+    free_tier:
+      queries_per_month: 100
+      cost_per_1000: 3.00  # USD
+    notes: |
+      Comprehensive search API
+      Limited free tier
+      Detailed response structure
+      Good local results
+      Better for detailed analysis
+
+# Test Configuration
+test_settings:
+  run_id_prefix: "comparison_test"
+  queries_per_api: 5
+  concurrent_apis: false  # Run sequentially for fair comparison
+  measure_response_time: true
+  compare_overlap: true
+  generate_report: true
