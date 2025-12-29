@@ -1,4 +1,5 @@
 # Combined API Results Summary - Geetham Veg Restaurant
+
 **Date:** December 29, 2025  
 **Database:** brand_intelligence (PostgreSQL)
 
@@ -7,6 +8,7 @@
 ## 📊 Executive Summary
 
 ### Overall Statistics
+
 - **Total Mentions:** 182 across all 4 APIs
 - **Unique URLs:** 100 (after deduplication)
 - **High-Quality URLs:** 7 found by all 4 APIs
@@ -17,14 +19,15 @@
 
 ## 🎯 Results by API
 
-| API Name | Mentions | Unique URLs | Response Time | Free Tier |
-|----------|----------|-------------|---------------|-----------|
-| **Serper API** | 62 | 62 | 7.9s ⚡ | 2,500/month |
-| **SearchAPI** | 61 | 61 | 20.3s | 100/month |
-| **SerpApi** | 36 | 36 | 233.5s | 100/month |
-| **Google Search** | 23 | 23 | 161.9s | 100/day |
+| API Name          | Mentions | Unique URLs | Response Time | Free Tier   |
+| ----------------- | -------- | ----------- | ------------- | ----------- |
+| **Serper API**    | 62       | 62          | 7.9s ⚡       | 2,500/month |
+| **SearchAPI**     | 61       | 61          | 20.3s         | 100/month   |
+| **SerpApi**       | 36       | 36          | 233.5s        | 100/month   |
+| **Google Search** | 23       | 23          | 161.9s        | 100/day     |
 
 ### Key Observations:
+
 - **Serper API** leads with most mentions (62) and fastest response time
 - **SearchAPI** close second with 61 mentions
 - **SerpApi** improved from 12 → 36 mentions after fixing implementation
@@ -63,20 +66,21 @@ These 7 URLs were discovered by all APIs, indicating highest relevance:
 
 Where Geetham Veg Restaurant is mentioned most:
 
-| Platform | Mentions | Percentage |
-|----------|----------|------------|
-| **Zomato** | 37 | 20.3% |
-| **JustDial** | 29 | 15.9% |
-| **Instagram** | 14 | 7.7% |
-| **Facebook** | 12 | 6.6% |
-| **Official Website** | 9 | 4.9% |
-| **Swiggy** | 9 | 4.9% |
-| **TripAdvisor** | 8 | 4.4% |
-| **Reddit** | 7 | 3.8% |
-| **YouTube** | 3 | 1.6% |
-| **Other** | 51 | 28.0% |
+| Platform             | Mentions | Percentage |
+| -------------------- | -------- | ---------- |
+| **Zomato**           | 37       | 20.3%      |
+| **JustDial**         | 29       | 15.9%      |
+| **Instagram**        | 14       | 7.7%       |
+| **Facebook**         | 12       | 6.6%       |
+| **Official Website** | 9        | 4.9%       |
+| **Swiggy**           | 9        | 4.9%       |
+| **TripAdvisor**      | 8        | 4.4%       |
+| **Reddit**           | 7        | 3.8%       |
+| **YouTube**          | 3        | 1.6%       |
+| **Other**            | 51       | 28.0%      |
 
 ### Platform Insights:
+
 - **Zomato dominates** with 37 mentions (restaurant reviews platform)
 - **JustDial strong** with 29 mentions (local business directory)
 - **Social media presence:** Instagram (14) + Facebook (12) = 26 mentions
@@ -88,7 +92,9 @@ Where Geetham Veg Restaurant is mentioned most:
 ## 🔍 Sample Mentions from Each API
 
 ### Google Custom Search
+
 Latest mentions found:
+
 1. Zomato reviews (Medavakkam location)
 2. Instagram post about food passion
 3. LinkedIn company profile
@@ -96,7 +102,9 @@ Latest mentions found:
 5. Facebook complaint about delivery delay
 
 ### Serper API
+
 Latest mentions found:
+
 1. Magicpin listing (T. Nagar)
 2. JustDial menu (T. Nagar)
 3. FavHiker restaurant listing
@@ -104,7 +112,9 @@ Latest mentions found:
 5. TripAdvisor reviews
 
 ### SearchAPI
+
 Latest mentions found:
+
 1. JustDial updated menu (2025)
 2. Zomato Anna Salai location
 3. YouTube detailed review video
@@ -112,7 +122,9 @@ Latest mentions found:
 5. Instagram official profile
 
 ### SerpApi
+
 Unique features captured:
+
 1. **People Also Ask:** "Is Geetham Veg suitable for vegetarians?"
 2. **Knowledge Graph:** Official business information
 3. Swiggy restaurant listing
@@ -141,6 +153,7 @@ Sample of 15 URLs validated by 3 different APIs:
 ### Best API for Production: **Serper API**
 
 **Reasons:**
+
 1. ✅ Most mentions found (62)
 2. ⚡ Fastest response time (7.9s vs 161s-233s)
 3. 📊 Best free tier (2,500/month = 83/day)
@@ -150,16 +163,19 @@ Sample of 15 URLs validated by 3 different APIs:
 ### Alternative Options:
 
 **SearchAPI** - If you need:
+
 - Very detailed local business data
 - Comprehensive metadata
 - Same mention volume as Serper (61)
 
 **SerpApi** - If you need:
+
 - Knowledge Graph information
 - People Also Ask questions
 - More detailed structured data
 
 **Google Custom Search** - If you need:
+
 - Official Google product
 - Stable long-term support
 - Custom search engine control
@@ -186,6 +202,7 @@ All SQL queries have been saved to: `query_combined_results.sql`
 12. **Metadata Analysis** - Special features from each API
 
 ### How to Use:
+
 ```sql
 -- Run in pgAdmin or psql
 \i query_combined_results.sql
@@ -198,17 +215,20 @@ All SQL queries have been saved to: `query_combined_results.sql`
 ## 📊 Data Quality Insights
 
 ### Coverage Analysis:
+
 - **7 URLs found by all 4 APIs** → Highest confidence
 - **~35 URLs found by 3 APIs** → High confidence
 - **100 unique URLs total** → Good overall coverage
 - **182 total mentions** → Comprehensive scanning
 
 ### Platform Coverage:
+
 ✅ **Well covered:** Zomato (37), JustDial (29), Instagram (14)  
 ✅ **Moderate:** Facebook (12), Swiggy (9), TripAdvisor (8)  
 ⚠️ **Limited:** YouTube (3), LinkedIn, Other blogs
 
 ### Recommendation:
+
 Combine all APIs for maximum coverage, but **Serper API alone provides 62% of unique URLs** with fastest performance.
 
 ---
