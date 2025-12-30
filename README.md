@@ -5,6 +5,7 @@
 ## 🎯 What This System Does
 
 Automated multi-source brand monitoring for **Geetham Veg Restaurant** across:
+
 - 🔍 **Web Search** (Google, Serper, SearchAPI, SerpApi)
 - 📰 **News & Articles** (NewsAPI, RSS feeds)
 - 📺 **Video Content** (YouTube)
@@ -24,16 +25,19 @@ Automated multi-source brand monitoring for **Geetham Veg Restaurant** across:
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Python 3.8+
 - PostgreSQL 12+
 - Windows/Linux/Mac
 
 ### 1. Install Dependencies
+
 ```powershell
 pip install -r requirements.txt
 ```
 
 ### 2. Setup Database
+
 ```powershell
 # Connect to PostgreSQL
 psql -U postgres
@@ -49,6 +53,7 @@ CREATE DATABASE brand_intelligence;
 ### 3. Configure Environment
 
 Edit `.env` file with your API keys:
+
 ```env
 # Database
 POSTGRES_PASSWORD=your_password
@@ -79,60 +84,70 @@ YOUTUBE_API_KEY=your_key
 
 ### ✅ **Fully Operational Features**
 
-| Component | Status | Details |
-|-----------|--------|---------|
-| **API Comparison** | ✅ Live | 4 search APIs tested & benchmarked |
-| **Database Schema** | ✅ Ready | PostgreSQL with 8 tables |
-| **Google Search** | ✅ Active | 23 mentions collected |
-| **Serper API** | ✅ Active | 62 mentions (fastest at 7.9s) |
-| **SearchAPI** | ✅ Active | 61 mentions |
-| **SerpApi** | ✅ Active | 36 mentions |
-| **Combined Analytics** | ✅ Live | 100 unique URLs identified |
-| **Quality Scoring** | ✅ Active | 7 high-quality URLs found |
+| Component              | Status    | Details                            |
+| ---------------------- | --------- | ---------------------------------- |
+| **API Comparison**     | ✅ Live   | 4 search APIs tested & benchmarked |
+| **Database Schema**    | ✅ Ready  | PostgreSQL with 8 tables           |
+| **Google Search**      | ✅ Active | 23 mentions collected              |
+| **Serper API**         | ✅ Active | 62 mentions (fastest at 7.9s)      |
+| **SearchAPI**          | ✅ Active | 61 mentions                        |
+| **SerpApi**            | ✅ Active | 36 mentions                        |
+| **Combined Analytics** | ✅ Live   | 100 unique URLs identified         |
+| **Quality Scoring**    | ✅ Active | 7 high-quality URLs found          |
 
 ### ⏳ **Available But Not Configured**
 
-| Feature | Status | Setup Required |
-|---------|--------|----------------|
-| **NewsAPI** | ⏳ Setup needed | Get key at newsapi.org |
-| **YouTube API** | ⏳ Setup needed | Enable at Google Console |
-| **Scheduled Jobs** | ⏳ Ready | Run with `--schedule` flag |
-| **Zomato Scraper** | 🔧 Disabled | Anti-scraping protection |
-| **Google Maps** | 🔧 Manual CSV | Awaiting export |
-| **JustDial** | 🔧 Needs URL | Update config file |
+| Feature            | Status          | Setup Required             |
+| ------------------ | --------------- | -------------------------- |
+| **NewsAPI**        | ⏳ Setup needed | Get key at newsapi.org     |
+| **YouTube API**    | ⏳ Setup needed | Enable at Google Console   |
+| **Scheduled Jobs** | ⏳ Ready        | Run with `--schedule` flag |
+| **Zomato Scraper** | 🔧 Disabled     | Anti-scraping protection   |
+| **Google Maps**    | 🔧 Manual CSV   | Awaiting export            |
+| **JustDial**       | 🔧 Needs URL    | Update config file         |
 
 ---
 
 ## 🎮 Usage
 
 ### Run API Comparison (Recommended First Run)
+
 ```powershell
 python run_api_comparison.py
 ```
+
 **Output:** Compares 4 APIs, stores 180+ mentions, generates detailed report
 
 ### Run Single Collection
+
 ```powershell
 python run.py
 ```
+
 **Output:** Runs all enabled scrapers once
 
 ### Start Scheduled Monitoring
+
 ```powershell
 python run.py --schedule
 ```
+
 **Output:** Background monitoring (daily/hourly based on config)
 
 ### Health Check
+
 ```powershell
 python run.py --health
 ```
+
 **Output:** Verifies database connection, API keys, configurations
 
 ### View Results
+
 ```powershell
 python show_combined_results.py
 ```
+
 **Output:** Displays combined statistics from all APIs
 
 ---
@@ -141,12 +156,12 @@ python show_combined_results.py
 
 ### API Performance Comparison
 
-| API | Mentions | Response Time | Free Tier | Recommendation |
-|-----|----------|---------------|-----------|----------------|
-| **Serper API** ⭐ | 62 | 7.9s ⚡ | 2,500/mo | **Best overall** |
-| **SearchAPI** | 61 | 20.3s | 100/mo | Good alternative |
-| **SerpApi** | 36 | 233.5s | 100/mo | Comprehensive data |
-| **Google Search** | 23 | 161.9s | 100/day | Official source |
+| API               | Mentions | Response Time | Free Tier | Recommendation     |
+| ----------------- | -------- | ------------- | --------- | ------------------ |
+| **Serper API** ⭐ | 62       | 7.9s ⚡       | 2,500/mo  | **Best overall**   |
+| **SearchAPI**     | 61       | 20.3s         | 100/mo    | Good alternative   |
+| **SerpApi**       | 36       | 233.5s        | 100/mo    | Comprehensive data |
+| **Google Search** | 23       | 161.9s        | 100/day   | Official source    |
 
 ### Platform Distribution (182 Total Mentions)
 
@@ -160,6 +175,7 @@ python show_combined_results.py
 - 📺 **YouTube:** 3 mentions (1.6%)
 
 ### High-Quality URLs (Found by All 4 APIs)
+
 1. Official Website: geethamveg.com
 2. Instagram: @geethamvegrestaurant
 3. Swiggy delivery page
@@ -172,22 +188,25 @@ python show_combined_results.py
 ## �️ Database Queries
 
 ### Check Total Mentions
+
 ```powershell
 $env:PGPASSWORD="your_password"; psql -U postgres -d brand_intelligence -c "SELECT COUNT(*) FROM mentions;"
 ```
 
 ### View Latest Mentions
+
 ```sql
-SELECT id, LEFT(title, 60) as title, source_id 
-FROM mentions 
-ORDER BY id DESC 
+SELECT id, LEFT(title, 60) as title, source_id
+FROM mentions
+ORDER BY id DESC
 LIMIT 10;
 ```
 
 ### Platform Breakdown
+
 ```sql
-SELECT 
-    CASE 
+SELECT
+    CASE
         WHEN url LIKE '%zomato%' THEN 'Zomato'
         WHEN url LIKE '%youtube%' THEN 'YouTube'
         WHEN url LIKE '%instagram%' THEN 'Instagram'
@@ -203,6 +222,7 @@ ORDER BY mentions DESC;
 ```
 
 ### Compare All 4 APIs
+
 ```sql
 -- Run query_combined_results.sql for comprehensive analysis
 \i query_combined_results.sql
@@ -275,7 +295,9 @@ BIS/
 ## 🔧 Configuration Files
 
 ### brands.yaml
+
 Defines the monitored brand with:
+
 - **Name:** Geetham Veg Restaurant
 - **Aliases:** 24 variations (Geetham, Geethams, @geethamveg, etc.)
 - **Keywords:** 50+ search terms (menu items, locations, services)
@@ -283,7 +305,9 @@ Defines the monitored brand with:
 - **Locations:** 3 branches (T. Nagar, Velachery, Medavakkam)
 
 ### sources.yaml
+
 Configures 11 data sources:
+
 1. ✅ **google_search** - Google Custom Search API
 2. ✅ **serper_api** - Serper.dev API
 3. ✅ **searchapi** - SearchAPI.io
@@ -297,7 +321,9 @@ Configures 11 data sources:
 11. 🔧 **reddit_india** - Optional (requires credentials)
 
 ### kpis.yaml
+
 Tracks metrics:
+
 - Brand visibility score
 - Sentiment distribution
 - Platform reach
@@ -308,6 +334,7 @@ Tracks metrics:
 ## 🛠️ Technical Stack
 
 ### Core Technologies
+
 - **Python 3.11** - Main language
 - **PostgreSQL 18** - Database
 - **APScheduler** - Job scheduling
@@ -316,6 +343,7 @@ Tracks metrics:
 - **BeautifulSoup4** - HTML parsing
 
 ### Key Python Packages (69 total)
+
 ```
 pyyaml>=6.0                      # Configuration
 requests>=2.28.0                 # HTTP requests
@@ -333,6 +361,7 @@ langdetect>=1.0.9                # Language detection
 ```
 
 ### Database Schema
+
 - **8 tables** in PostgreSQL
 - **4 API-specific tables:** mentions_google_search, mentions_serper_api, mentions_searchapi, mentions_serpapi
 - **Main table:** mentions (unified storage)
@@ -343,6 +372,7 @@ langdetect>=1.0.9                # Language detection
 ## 📊 API Comparison Features
 
 ### What Gets Compared
+
 1. **Result Count** - Number of mentions found
 2. **Response Time** - API latency
 3. **Coverage** - Unique vs duplicate URLs
@@ -351,12 +381,14 @@ langdetect>=1.0.9                # Language detection
 6. **Cost Efficiency** - Free tier limits vs results
 
 ### Comparison Output
+
 - **Console Report** - Real-time progress
 - **Text Report** - Detailed analysis in reports/
 - **Database Storage** - Separate tables per API
 - **SQL Analytics** - 12 pre-built queries
 
 ### View Comparison Results
+
 ```powershell
 # Python script (formatted output)
 python show_combined_results.py
@@ -373,25 +405,33 @@ type reports\api_comparison_test_*.txt | Select-Object -Last 1
 ## 🎯 Use Cases
 
 ### 1. Brand Monitoring
+
 Track mentions across web, social media, reviews
+
 - Daily automated collection
 - Sentiment analysis
 - Alert on negative reviews
 
 ### 2. Competitive Analysis
+
 Compare with competitor restaurants
+
 - Market share by platform
 - Customer sentiment comparison
 - Service quality benchmarks
 
 ### 3. Marketing Insights
+
 Understand customer discussions
+
 - Popular menu items
 - Customer preferences
 - Service improvement areas
 
 ### 4. API Selection
+
 Choose best search API for your needs
+
 - Cost vs results analysis
 - Response time requirements
 - Data quality priorities
@@ -401,18 +441,22 @@ Choose best search API for your needs
 ## 🚨 Known Issues & Solutions
 
 ### Issue: Zomato Scraper Disabled
+
 **Reason:** Anti-scraping protection (Cloudflare, rate limits)  
 **Solution:** Use manual CSV export or paid data partnership
 
 ### Issue: Google Maps Manual CSV
+
 **Reason:** Dynamic content, complex authentication  
 **Solution:** Export reviews manually from Google My Business
 
 ### Issue: JustDial Returns 0 Results
+
 **Reason:** Invalid listing URL in sources.yaml  
 **Solution:** Update `listing_url` with actual JustDial page
 
 ### Issue: SerpApi Slow (233s)
+
 **Reason:** Comprehensive data collection  
 **Solution:** Acceptable for thorough analysis; use Serper for speed
 
@@ -421,6 +465,7 @@ Choose best search API for your needs
 ## 📚 Documentation
 
 ### Main Documents
+
 - **README.md** (this file) - System overview & quick start
 - **API_COMPARISON_README.md** - API comparison detailed guide
 - **COMBINED_RESULTS_SUMMARY.md** - Latest analysis (Dec 29, 2025)
@@ -429,6 +474,7 @@ Choose best search API for your needs
 ### Getting API Keys (All FREE Tiers)
 
 #### 1. Google Custom Search
+
 ```
 1. Visit: https://developers.google.com/custom-search
 2. Create project in Google Cloud Console
@@ -440,6 +486,7 @@ Choose best search API for your needs
 ```
 
 #### 2. Serper API (Recommended ⭐)
+
 ```
 1. Visit: https://serper.dev
 2. Sign up with email
@@ -449,6 +496,7 @@ Choose best search API for your needs
 ```
 
 #### 3. SearchAPI
+
 ```
 1. Visit: https://www.searchapi.io
 2. Sign up
@@ -458,6 +506,7 @@ Choose best search API for your needs
 ```
 
 #### 4. SerpApi
+
 ```
 1. Visit: https://serpapi.com
 2. Sign up
@@ -467,6 +516,7 @@ Choose best search API for your needs
 ```
 
 #### 5. NewsAPI
+
 ```
 1. Visit: https://newsapi.org/register
 2. Enter email
@@ -477,6 +527,7 @@ Choose best search API for your needs
 ```
 
 #### 6. YouTube Data API
+
 ```
 1. Visit: https://console.cloud.google.com/apis/library
 2. Search "YouTube Data API v3"
@@ -491,11 +542,13 @@ Choose best search API for your needs
 ## 🔐 Security & Best Practices
 
 ### Environment Variables
+
 - ✅ All API keys in `.env` (not committed to git)
 - ✅ `.gitignore` configured to exclude sensitive files
 - ✅ Database password secured
 
 ### API Rate Limits
+
 - Google Search: 100/day - Auto-throttled
 - Serper API: 2,500/month - Monitored
 - SearchAPI: 100/month - Tracked
@@ -504,6 +557,7 @@ Choose best search API for your needs
 - YouTube: 10,000 quota/day - Efficient queries
 
 ### Best Practices
+
 1. **Start with API comparison** to choose best API
 2. **Monitor free tier limits** (logs show usage)
 3. **Schedule jobs during low-traffic hours** (2-8 AM)
@@ -515,15 +569,18 @@ Choose best search API for your needs
 ## 🤝 Contributing
 
 ### Report Issues
+
 Found a bug or have suggestions? Create an issue on GitHub.
 
 ### Add New Data Sources
+
 1. Create scraper in `scrapers/` extending `BaseScraper`
 2. Add configuration to `config/sources.yaml`
 3. Register in `orchestrator/scheduler.py`
 4. Test with `python run.py`
 
 ### Improve Existing Scrapers
+
 1. Check `scrapers/` for implementation
 2. Follow existing patterns (error handling, logging, rate limiting)
 3. Test thoroughly before committing
@@ -533,12 +590,14 @@ Found a bug or have suggestions? Create an issue on GitHub.
 ## 📞 Support & Resources
 
 ### Internal Resources
+
 - **Logs:** Check `logs/` directory for detailed execution logs
 - **Reports:** View `reports/` for API comparison results
 - **SQL Queries:** Use `query_combined_results.sql` for analytics
 - **Health Check:** Run `python run.py --health` for diagnostics
 
 ### External Resources
+
 - **Google Custom Search:** https://developers.google.com/custom-search
 - **Serper API Docs:** https://serper.dev/docs
 - **SearchAPI Docs:** https://www.searchapi.io/docs
@@ -547,6 +606,7 @@ Found a bug or have suggestions? Create an issue on GitHub.
 - **YouTube API Docs:** https://developers.google.com/youtube/v3
 
 ### Troubleshooting
+
 1. **Database connection failed:** Verify PostgreSQL is running, check password
 2. **API key invalid:** Regenerate key, check `.env` syntax (no spaces)
 3. **No results returned:** Check API quotas, verify brand name in config
@@ -557,6 +617,7 @@ Found a bug or have suggestions? Create an issue on GitHub.
 ## 📈 Future Enhancements
 
 ### Planned Features
+
 - [ ] Real-time dashboard (Streamlit/Dash)
 - [ ] Email alerts for negative sentiment
 - [ ] Competitor tracking module
@@ -566,6 +627,7 @@ Found a bug or have suggestions? Create an issue on GitHub.
 - [ ] WhatsApp alerts
 
 ### Nice-to-Have
+
 - [ ] Machine learning for trend prediction
 - [ ] Automated response suggestions
 - [ ] Image recognition for food photos
@@ -605,7 +667,8 @@ Open-source for educational and commercial use.
 
 **System Status:** ✅ **FULLY OPERATIONAL** (4 APIs active, 182 mentions collected, 100 unique URLs)
 
-**Next Steps:** 
+**Next Steps:**
+
 1. Add remaining API keys (NewsAPI, YouTube)
 2. Review collected mentions in database
 3. Start scheduled monitoring
