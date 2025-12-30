@@ -16,6 +16,7 @@ from typing import List, Dict, Any
 from datetime import datetime
 import logging
 import os
+import time
 from scrapers.base_scraper import BaseScraper
 
 logger = logging.getLogger(__name__)
@@ -62,9 +63,24 @@ class GoogleSearchScraper(BaseScraper):
                     'num': 10  # Results per query
                 }
                 
-                response = requests.get(url, params=params, timeout=10)
-                response.raise_for_status()
-                data = response.json()
+                # Retry logic with exponential backoff
+                max_retries = 3
+                for retry in range(max_retries):
+                    try:
+                        response = requests.get(url, params=params, timeout=30)
+                        response.raise_for_status()
+                        data = response.json()
+                        break
+                    except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+                        if retry < max_retries - 1:
+                            wait_time = 2 ** retry
+                            logger.warning(f"Timeout/Connection error on attempt {retry + 1}, retrying in {wait_time}s...")
+                            time.sleep(wait_time)
+                        else:
+                            logger.error(f"Failed after {max_retries} attempts: {str(e)}")
+                            continue  # Skip this query
+                else:
+                    continue  # Skip to next query if all retries failed
                 
                 for item in data.get('items', []):
                     title = item.get('title', '')

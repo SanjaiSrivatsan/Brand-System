@@ -28,7 +28,7 @@ class DatabaseManager:
             config = {
                 'host': os.getenv('POSTGRES_HOST', 'localhost'),
                 'port': os.getenv('POSTGRES_PORT', '5432'),
-                'dbname': os.getenv('POSTGRES_DB', 'brand_intelligence'),
+                'dbname': os.getenv('POSTGRES_DB', 'bisv3'),
                 'user': os.getenv('POSTGRES_USER', 'postgres'),
                 'password': os.getenv('POSTGRES_PASSWORD', 'sanjai14')
             }

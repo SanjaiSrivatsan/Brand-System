@@ -172,14 +172,15 @@ class APIComparison:
         
         results = {}
         
-        # Run Google Custom Search API (if configured)
-        if os.getenv('GOOGLE_API_KEY') and os.getenv('GOOGLE_CSE_ID'):
-            results['Google Custom Search'] = self.run_api_scraper(
-                'Google Custom Search',
-                GoogleSearchScraper
-            )
-        else:
-            logger.warning("Google Custom Search API not configured (skipping)")
+        # Run Google Custom Search API (if configured) - TEMPORARILY DISABLED DUE TO NETWORK TIMEOUT
+        # if os.getenv('GOOGLE_API_KEY') and os.getenv('GOOGLE_CSE_ID'):
+        #     results['Google Custom Search'] = self.run_api_scraper(
+        #         'Google Custom Search',
+        #         GoogleSearchScraper
+        #     )
+        # else:
+        #     logger.warning("Google Custom Search API not configured (skipping)")
+        logger.warning("Google Custom Search API temporarily disabled due to network connectivity issues")
         
         # Run Serper API
         if os.getenv('SERPER_API_KEY'):
