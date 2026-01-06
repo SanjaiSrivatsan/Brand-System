@@ -201,7 +201,7 @@ class DualPipeline:
         freebis_brand_id = self.db_manager.register_brand(brand_data, is_free=True)
         paidbis_brand_id = self.db_manager.register_brand(brand_data, is_free=False)
         
-        logger.info(f"✅ Brand registered - FREEBIS ID: {freebis_brand_id}, PAIDBIS ID: {paidbis_brand_id}")
+        logger.info(f"[OK] Brand registered - FREEBIS ID: {freebis_brand_id}, PAIDBIS ID: {paidbis_brand_id}")
         
         # Register data sources
         logger.info("Registering free data sources in FREEBIS...")
@@ -222,7 +222,7 @@ class DualPipeline:
                 is_free=False
             )
         
-        logger.info("✅ Database initialization completed!")
+        logger.info("[OK] Database initialization completed!")
     
     def run_free_sources(self):
         """Run Stage 1: Free web scraping sources → FREEBIS"""
@@ -264,7 +264,7 @@ class DualPipeline:
                             is_free=True
                         )
                         total_mentions += inserted
-                        logger.info(f"✅ Stored {inserted} mentions in FREEBIS")
+                        logger.info(f"[OK] Stored {inserted} mentions in FREEBIS")
                 else:
                     logger.error(f"Scraper {source_name} failed: {result.get('error')}")
                     
@@ -317,7 +317,7 @@ class DualPipeline:
                             is_free=False
                         )
                         total_mentions += inserted
-                        logger.info(f"✅ Stored {inserted} mentions in PAIDBIS")
+                        logger.info(f"[OK] Stored {inserted} mentions in PAIDBIS")
                 else:
                     logger.error(f"Scraper {source_name} failed: {result.get('error')}")
                     

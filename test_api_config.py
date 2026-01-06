@@ -20,12 +20,12 @@ def test_reddit_api():
     user_agent = os.getenv('REDDIT_USER_AGENT', '')
     
     if not client_id or client_id == 'your_client_id_here':
-        print("❌ REDDIT_CLIENT_ID not configured")
+        print("[ERROR] REDDIT_CLIENT_ID not configured")
         print("   Setup: https://www.reddit.com/prefs/apps")
         return False
     
     if not client_secret or client_secret == 'your_client_secret_here':
-        print("❌ REDDIT_CLIENT_SECRET not configured")
+        print("[ERROR] REDDIT_CLIENT_SECRET not configured")
         return False
     
     try:
@@ -40,16 +40,16 @@ def test_reddit_api():
         subreddit = reddit.subreddit('test')
         subreddit.id  # This will fail if auth is wrong
         
-        print(f"✅ Reddit API configured correctly!")
+        print(f"[OK] Reddit API configured correctly!")
         print(f"   User Agent: {user_agent}")
         return True
         
     except ImportError:
-        print("❌ praw library not installed")
+        print("[ERROR] praw library not installed")
         print("   Install: pip install praw")
         return False
     except Exception as e:
-        print(f"❌ Reddit API error: {str(e)}")
+        print(f"[ERROR] Reddit API error: {str(e)}")
         print("   Check your CLIENT_ID and CLIENT_SECRET")
         return False
 
@@ -64,12 +64,12 @@ def test_google_cse():
     cse_id = os.getenv('GOOGLE_CSE_ID', '')
     
     if not api_key:
-        print("❌ GOOGLE_CSE_API_KEY not configured")
+        print("[ERROR] GOOGLE_CSE_API_KEY not configured")
         print("   Setup: https://console.cloud.google.com/apis/credentials")
         return False
     
     if not cse_id:
-        print("❌ GOOGLE_CSE_ID not configured")
+        print("[ERROR] GOOGLE_CSE_ID not configured")
         print("   Create: https://programmablesearchengine.google.com/")
         return False
     
@@ -91,21 +91,21 @@ def test_google_cse():
             search_info = data.get('searchInformation', {})
             total_results = search_info.get('totalResults', 0)
             
-            print(f"✅ Google Custom Search API working!")
+            print(f"[OK] Google Custom Search API working!")
             print(f"   CSE ID: {cse_id[:20]}...")
             print(f"   Test search found: {total_results} results")
             return True
         elif response.status_code == 429:
-            print("⚠️  Daily quota exceeded (100 searches/day)")
+            print("[WARNING] Daily quota exceeded (100 searches/day)")
             print("   Resets at midnight PST")
             return True  # API is configured, just rate limited
         else:
-            print(f"❌ API error: {response.status_code}")
+            print(f"[ERROR] API error: {response.status_code}")
             print(f"   Response: {response.text[:200]}")
             return False
             
     except Exception as e:
-        print(f"❌ Error testing Google CSE: {str(e)}")
+        print(f"[ERROR] Error testing Google CSE: {str(e)}")
         return False
 
 
@@ -124,14 +124,14 @@ def main():
     print("="*60)
     
     for api, status in results.items():
-        icon = "✅" if status else "❌"
+        icon = "[OK]" if status else "[ERROR]"
         print(f"{icon} {api.upper()}: {'Configured' if status else 'Not Configured'}")
     
     if all(results.values()):
-        print("\n🎉 All APIs configured! Ready to run:")
+        print("\n[SUCCESS] All APIs configured! Ready to run:")
         print("   python run_dual_pipeline.py --free-only")
     else:
-        print("\n⚠️  Some APIs need setup. See API_SETUP_GUIDE.md")
+        print("\n[WARNING] Some APIs need setup. Check .env.example for required credentials")
     
     print("="*60 + "\n")
 
