@@ -201,12 +201,17 @@ class BaseScraper(ABC):
         if not rating:
             rating = self.extract_rating_from_text(text_to_analyze)
         
+        # Extract mention_date from published_at
+        published_at = raw_item.get('published_at', datetime.utcnow())
+        mention_date = published_at.date() if isinstance(published_at, datetime) else datetime.utcnow().date()
+        
         return {
             'title': title,
             'content': content,
             'url': raw_item.get('url', ''),
             'author': raw_item.get('author', 'Unknown'),
-            'published_at': raw_item.get('published_at', datetime.utcnow()),
+            'mention_date': mention_date,
+            'published_at': published_at,
             'scraped_at': datetime.utcnow(),
             'source_metadata': raw_item.get('metadata', {}),
             'matched_keywords': raw_item.get('matched_keywords', []),

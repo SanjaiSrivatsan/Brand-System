@@ -45,13 +45,35 @@ class ConfigLoader:
         else:
             raise FileNotFoundError(f"brands.yaml not found in {self.config_dir}")
         
-        # Load sources config
+        # Load sources config - support both combined and split files
         sources_path = self.config_dir / 'sources.yaml'
-        if sources_path.exists():
+        sources_free_path = self.config_dir / 'sources_free.yaml'
+        sources_paid_path = self.config_dir / 'sources_paid.yaml'
+        
+        if sources_free_path.exists() and sources_paid_path.exists():
+            # Use split configuration (preferred)
+            free_sources = self._load_yaml(sources_free_path)
+            paid_sources = self._load_yaml(sources_paid_path)
+            
+            config['sources'] = {
+                'data_sources': {
+                    'free_sources': free_sources.get('free_sources', {}),
+                    'paid_sources': paid_sources.get('paid_sources', {})
+                }
+            }
+            logger.info(f"Loaded split sources config: {sources_free_path} + {sources_paid_path}")
+        
+        elif sources_path.exists():
+            # Use combined configuration (legacy support)
             config['sources'] = self._load_yaml(sources_path)
-            logger.info(f"Loaded sources config: {sources_path}")
+            logger.info(f"Loaded combined sources config: {sources_path}")
+        
         else:
-            raise FileNotFoundError(f"sources.yaml not found in {self.config_dir}")
+            raise FileNotFoundError(
+                f"No sources configuration found. Need either:\n"
+                f"  - {sources_free_path} + {sources_paid_path} (recommended), or\n"
+                f"  - {sources_path} (legacy)"
+            )
         
         # Load KPIs config
         kpis_path = self.config_dir / 'kpis.yaml'

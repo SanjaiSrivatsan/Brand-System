@@ -1,0 +1,116 @@
+# FREE Data Sources Configuration
+# Web scraping sources - No API costs
+# Stored in FREEBIS database
+
+free_sources:
+  # Google Maps Public Reviews (Web Scraping - FREE)
+  google_maps_reviews:
+    enabled: false # Requires Selenium setup
+    schedule: "0 4 * * *"
+    method: "web_scraping"
+    is_free: true
+    place_url: "https://www.google.com/maps/place/Geetham+Veg+Restaurant"
+    scraper_type: "selenium"
+    headless: true
+    rate_limit: 10
+    description: "Google Maps reviews via Selenium web scraping"
+
+  # JustDial Public Reviews (Web Scraping - FREE)
+  justdial_reviews:
+    enabled: false # Often times out
+    schedule: "0 6 * * *"
+    method: "web_scraping"
+    is_free: true
+    listing_url: "https://www.justdial.com/Chennai/Geetham-Veg-Restaurant-T-Nagar/044PXX44-XX44-XXXXXX"
+    scraper_type: "html_parser"
+    rate_limit: 5
+    description: "JustDial reviews via HTML parsing"
+
+  # Zomato Public Reviews (Web Scraping - FREE)
+  zomato_reviews:
+    enabled: false # Requires anti-bot bypass
+    schedule: "0 2 * * *"
+    method: "web_scraping"
+    is_free: true
+    restaurant_url: "https://www.zomato.com/chennai/geetham-veg-restaurant-t-nagar"
+    scraper_type: "web_scraping"
+    rate_limit: 5
+    description: "Zomato reviews via web scraping"
+
+  # Food Blogs and Public Search (FREE)
+  food_blogs_rss:
+    enabled: true
+    schedule: "0 */12 * * *"
+    method: "free_scraping"
+    is_free: true
+    description: "DuckDuckGo + public web scraping (no API)"
+    scraper_type: "html_parser"
+
+  # Twitter/X Public Search via Nitter (FREE)
+  twitter_nitter:
+    enabled: true
+    schedule: "0 */8 * * *"
+    method: "rss"
+    is_free: true
+    nitter_instance: "https://nitter.net"
+    search_terms:
+      - "geetham restaurant"
+      - "geetham veg"
+    description: "Twitter mentions via Nitter RSS (no API)"
+
+  # Instagram Public Hashtags (Web Scraping - FREE)
+  instagram_public:
+    enabled: false
+    schedule: "0 */6 * * *"
+    method: "web_scraping"
+    is_free: true
+    hashtags:
+      - "geethamveg"
+      - "geethamrestaurant"
+      - "chennairestaurants"
+      - "tnagar"
+    description: "Instagram posts via web scraping"
+
+  # Facebook Public Page (Web Scraping - FREE)
+  facebook_public:
+    enabled: true
+    schedule: "0 */8 * * *"
+    method: "web_scraping"
+    is_free: true
+    page_url: "https://www.facebook.com/search/posts/?q=geetham%20veg%20restaurant"
+    description: "Facebook posts via web scraping"
+
+  # Reddit API (FREE)
+  reddit:
+    enabled: false # Enable after adding credentials to .env
+    schedule: "0 */6 * * *"
+    method: "api"
+    is_free: true
+    subreddits:
+      - "india"
+      - "chennai"
+      - "bangalore"
+      - "IndianFood"
+      - "all"
+    max_results: 25
+    time_filter: "week"
+    description: "Reddit mentions via free API"
+
+  # Google Custom Search API (FREE - 100/day)
+  google_cse:
+    enabled: true
+    schedule: "0 9 * * *"
+    method: "api"
+    is_free: true
+    daily_quota: 100
+    description: "Google Custom Search API (100 free searches/day)"
+
+  # TripAdvisor Reviews (Web Scraping - FREE)
+  tripadvisor_reviews:
+    enabled: false # Often times out
+    schedule: "0 3 * * *"
+    method: "web_scraping"
+    is_free: true
+    restaurant_url: "https://www.tripadvisor.in/Search?q=geetham+veg+restaurant+chennai"
+    rate_limit: 10
+    description: "TripAdvisor reviews via web scraping"
