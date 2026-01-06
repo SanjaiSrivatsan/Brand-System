@@ -25,7 +25,7 @@ class DualDatabaseManager:
             'port': os.getenv('POSTGRES_PORT', '5432'),
             'dbname': 'FREEBIS',
             'user': os.getenv('POSTGRES_USER', 'postgres'),
-            'password': os.getenv('POSTGRES_PASSWORD', 'sanjai14')
+            'password': os.getenv('POSTGRES_PASSWORD')
         }
         
         # PAIDBIS connection (paid API sources)
@@ -34,7 +34,7 @@ class DualDatabaseManager:
             'port': os.getenv('POSTGRES_PORT', '5432'),
             'dbname': 'PAIDBIS',
             'user': os.getenv('POSTGRES_USER', 'postgres'),
-            'password': os.getenv('POSTGRES_PASSWORD', 'sanjai14')
+            'password': os.getenv('POSTGRES_PASSWORD')
         }
         
         self.freebis_pool = None

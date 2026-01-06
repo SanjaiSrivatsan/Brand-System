@@ -17,8 +17,10 @@ logs/
 # Reports (can be regenerated)
 reports/
 
-# Environment variables
+# Environment variables (keep .env.example)
 .env
+*.env
+!.env.example
 
 # IDE
 .vscode/
